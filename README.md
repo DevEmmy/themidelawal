@@ -14,14 +14,15 @@ npm run preview    # build the Worker and run it locally in the Workers runtime 
 
 ## Deployment
 
-Every push to `main` is built and deployed by GitHub Actions ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)). Pull requests are built but not deployed.
+Cloudflare deploys the site itself: the repo is connected through **Workers Builds** (Cloudflare dashboard → Workers & Pages → themidelawal → Settings → Builds), which builds and deploys every push to `main`.
 
-The workflow needs two repository secrets:
-
-| Secret | Where to get it |
+| Setting | Value |
 | --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Cloudflare dashboard → My Profile → API Tokens → Create Token → "Edit Cloudflare Workers" template |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare dashboard → Workers & Pages → Account ID (right-hand sidebar) |
+| Project name | `themidelawal` (must match `name` in `wrangler.jsonc`) |
+| Build command | `npx opennextjs-cloudflare build` |
+| Deploy command | `npx opennextjs-cloudflare deploy` |
+
+GitHub Actions ([.github/workflows/build.yml](.github/workflows/build.yml)) only builds, on pull requests and pushes to `main`, to catch a broken build early. It needs no secrets.
 
 To deploy by hand instead: `npx wrangler login`, then `npm run deploy`.
 
